@@ -1,0 +1,9 @@
+# Conclusion (Q10)
+
+**Tests passés.** Poisson reproduit exactement (erreur < 10⁻¹⁰, bords exacts) les solutions affine 1+2x et quadratique 2x−x² pour N=4, 10, 20. FTCS donne 0,7656854249 (Q5) et 0,36 au centre au 2ᵉ pas (Q6) ; la mise à jour en place (fausse) donne 0,2192. Ondes : centre 0,81254834 pour N=4 (Q11), g=0 et bords nuls vérifiés, g incompatible refusée.
+
+**Ordre observé.** Poisson (f=π²sin πx) : E∞ = 2,06·10⁻³, 5,14·10⁻⁴, 1,29·10⁻⁴ pour N=20, 40, 80, ordres 2,0013 et 2,0003 (rapport → 4). FTCS stable (r=0,4, T=0,1) : ordres 2,004 et 2,001 ; ondes (mode propre, ν=0,8) : 2,0015 et 2,0004. Le résidu (~10⁻¹³) reste ≈ 0 alors que l'erreur vaut 10⁻³ : résidu algébrique ≠ erreur de discrétisation. Pour FTCS avec Δt∝h², erreurs spatiale et temporelle sont toutes deux en h² : on ne les sépare pas.
+
+**Instabilité.** Avec ε=10⁻⁶ (N=20, T=0,1) : r=0,4 donne G₁₉≈−0,59 (|G|<1, norme finale 0,37) ; r≈0,597 (m=67) donne G₁₉≈−1,37 et la norme atteint 1,7·10³ : contre-exemple instable, non physique (la solution exacte décroît). Ondes (N=40, T=1) : ν=0,8 reste borné (|ρ|=1) ; ν≈1,081 a un facteur dominant 2,22 et la norme finale atteint 3·10⁶ (CFL violée).
+
+**Choix de maillage et limites.** N=40 avec r=0,4 (ou ν=0,8) donne ~5·10⁻⁴ à 10⁻⁴ pour un coût modeste ; N=80 si l'on vise 10⁻⁴. FTCS impose Δt ≲ h²/2 (coûteux en raffinement). Ondes : sans dissipation, des erreurs de phase persistent même en régime stable. Les références d'Alembert sur [0,1] ne sont valides qu'avant contact avec un bord : impulsion centrée en 0,5 : support [0,38 ; 0,62], donc valable jusqu'à t=0,38 (testée jusqu'à 0,2, erreur ≤ 8·10⁻⁴) ; centrée en 0,4, le front gauche touche x=0 à t=0,28 (support [0,28 ; 0,52]), donc la référence sans image n'est utilisée que jusqu'à t=0,25 ; ensuite il faut la méthode des images (erreur 2,5·10⁻³ à t=0,4). Ces vérifications portent sur des cas tests lisses et ne constituent pas une preuve générale de convergence.
